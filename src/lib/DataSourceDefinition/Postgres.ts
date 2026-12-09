@@ -39,6 +39,7 @@ export default class Postgres extends Base {
       { name: "password", label: "Password", type: "password" },
       { name: "database", label: "Database", type: "string", required: true },
       { name: "ssl", label: "SSL", type: "checkbox" },
+      { name: "sslVerifyCertificate", label: "Verify SSL certificate", type: "checkbox" },
     ];
   }
 
@@ -153,12 +154,12 @@ export default class Postgres extends Base {
 
   private getConfig(): pg.ClientConfig {
     let ssl: pg.ClientConfig["ssl"] = undefined;
-    if (this.config.ssl) {
+    if (this.config.ssl || this.config.sslVerifyCertificate) {
       // Skipping verification is equivalent to sslmode=prefer and sslmode=require in libpq.
       // https://www.postgresql.org/docs/14/libpq-ssl.html
       // https://node-postgres.com/features/ssl
       // rejectUnauthorized=false is also set in ./Mysql.ts if sslCaFilename is unset.
-      ssl = { rejectUnauthorized: false };
+      ssl = { rejectUnauthorized: !!this.config.sslVerifyCertificate };
     }
     return {
       host: this.config.host,

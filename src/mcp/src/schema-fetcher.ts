@@ -136,7 +136,10 @@ class PostgresSchemaFetcher extends SchemaFetcher {
         user: this.config.user,
         password: this.config.password,
         database: this.config.database,
-        ssl: this.config.ssl ? { rejectUnauthorized: false } : undefined,
+        ssl:
+          this.config.ssl || this.config.sslVerifyCertificate
+            ? { rejectUnauthorized: !!this.config.sslVerifyCertificate }
+            : undefined,
       });
 
       const query = stripHeredoc(`
@@ -180,7 +183,10 @@ class PostgresSchemaFetcher extends SchemaFetcher {
         user: this.config.user,
         password: this.config.password,
         database: this.config.database,
-        ssl: this.config.ssl ? { rejectUnauthorized: false } : undefined,
+        ssl:
+          this.config.ssl || this.config.sslVerifyCertificate
+            ? { rejectUnauthorized: !!this.config.sslVerifyCertificate }
+            : undefined,
       });
 
       const query = stripHeredoc(`
@@ -238,7 +244,10 @@ class RedshiftSchemaFetcher extends PostgresSchemaFetcher {
         user: this.config.user,
         password: this.config.password,
         database: this.config.database,
-        ssl: this.config.ssl ? { rejectUnauthorized: false } : undefined,
+        ssl:
+          this.config.ssl || this.config.sslVerifyCertificate
+            ? { rejectUnauthorized: !!this.config.sslVerifyCertificate }
+            : undefined,
       });
 
       const query = stripHeredoc(`
