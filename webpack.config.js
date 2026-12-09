@@ -29,6 +29,7 @@ module.exports = (env, argv) => {
 
   const commonConfig = {
     resolve: { extensions: [".ts", ".tsx", ".js"] },
+    optimization: { nodeEnv: buildEnv },
     node: {
       __dirname: false,
       __filename: false,
